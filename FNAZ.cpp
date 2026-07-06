@@ -9,8 +9,6 @@ enum class GameState {
     // GAME_OVER
 };
 
-GameState gameState = GameState::MENU;
-
 const std::string musicPath = "assets/audio/music/";
 const std::string sfxPath = "assets/audio/sfx/";
 const std::string texturePath = "assets/textures/";
@@ -84,12 +82,12 @@ void drawGame(const GameContext& context, const gameAssets& assets) {
             const char* title = "Five Nights at ZSI's";
             const char* fullscreen = "Press F11 to toggle fullscreen.";
             const char* subtitle = "Press Enter to start new game.";
-            const char* credit = "Developed by MaruDE\nSoundTrack and SFX by Mati FL Studio\n3D Modeling by Kreatynka\nVoice Acting by JohnyPendrive";
+            const char* credit = "Developed by MaruDE\nSoundTrack and SFX by Mati FL Studio\nVoice Acting by JohnyPendrive";
             const char* version = "v0.0.0";
             DrawTextEx(assets.mainFont, title, {(float)(GetScreenWidth() / 2 - MeasureText(title, 50) / 2), (float)(GetScreenHeight() / 2 - 50)}, 50, 2, WHITE);
             DrawTextEx(assets.mainFont, subtitle, {(float)(GetScreenWidth() / 2 - MeasureText(subtitle, 20) / 2), (float)(GetScreenHeight() / 2 + 50)}, 20, 2, WHITE);
             DrawTextEx(assets.mainFont, fullscreen, {(float)(GetScreenWidth() - MeasureText(fullscreen, 20) - 10), 10}, 20, 2, WHITE);
-            DrawTextEx(assets.mainFont, credit, {10, (float)(GetScreenHeight() - 100)}, 20, 2, WHITE);
+            DrawTextEx(assets.mainFont, credit, {10, (float)(GetScreenHeight() - 70)}, 20, 2, WHITE);
             DrawTextEx(assets.mainFont, version, {10, 10}, 20, 2, WHITE);
             drawNoise(assets);
         break;
@@ -99,13 +97,11 @@ void drawGame(const GameContext& context, const gameAssets& assets) {
 
 int main() {
     InitWindow(1280, 720, "Five Nights at ZSI's");
-    SetTargetFPS(165);
+    SetTargetFPS(60);
     InitAudioDevice();
     gameAssets assets;
     loadAssets(assets);
     GameContext context;
-    
-    std::cout << "#LoveAngelika" << std::endl;
 
     PlayMusicStream(assets.mainMenuMusic);
     while (!WindowShouldClose()) {
