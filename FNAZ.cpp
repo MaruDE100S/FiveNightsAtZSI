@@ -56,7 +56,7 @@ void drawNoise(const gameAssets& assets) {
     };
     DrawTexturePro(assets.noiseTexture, source, dest, {0,0}, 0.0f, ColorAlpha(WHITE, alpha));
     if (GetRandomValue(0, 100) > 95) {
-        DrawRectangle(0, GetRandomValue(0, GetScreenHeight()), GetScreenWidth(), GetRandomValue(1, 4), 
+        DrawRectangle(0, GetRandomValue(0, GetScreenHeight()), GetScreenWidth(), GetRandomValue(1, 4),
         ColorAlpha(BLACK, 0.3f));
     }
 }
@@ -67,9 +67,9 @@ void updateGame(GameContext& context, gameAssets& assets) {
     if (IsKeyPressed(KEY_F11)) {
         ToggleFullscreen();
     }
-    
+
     if (context.state == GameState::MENU && IsKeyPressed(KEY_ENTER)) {
-        // context.state = GameState::GAMEPLAY; 
+        // context.state = GameState::GAMEPLAY;
         // tommorow
     }
 }
